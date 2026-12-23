@@ -1,0 +1,18 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://matthewdeanmartin.github.io{{ "/" | url }}</loc></url>
+{%- for key, section in site.sections %}
+  <url><loc>https://matthewdeanmartin.github.io{{ section.url | url }}</loc></url>
+{%- endfor %}
+{%- for list in [collections.life, collections.tech, collections.lifePages, collections.techPages] %}
+{%- for item in list %}
+{%- if item.url %}
+  <url><loc>https://matthewdeanmartin.github.io{{ item.url | url }}</loc></url>
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
+</urlset>
